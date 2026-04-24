@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cachewraith"
+version = "1.0.0"
+description = "CacheWraith - Terminal UI for AI coding agents with interactive selection"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "CacheWraith Contributors"}]
+keywords = ["ai", "tui", "terminal", "agents", "chat", "claude", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Tools",
+    "Topic :: Communications :: Chat",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "textual>=0.47.0",
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "pydantic>=2.0.0",
+    "platformdirs>=3.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+cachewraith-cli = "cachewraith.main:main"
+cw = "cachewraith.main:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/cachewraith"
+Repository = "https://github.com/yourusername/cachewraith"
+
+[tool.setuptools]
+packages = ["cachewraith", "cachewraith.ui", "cachewraith.agents", "cachewraith.core", "cachewraith.providers"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
